@@ -1,5 +1,6 @@
 package com.example.schedulev2.entity;
 
+import common.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -9,24 +10,28 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(name = "schedules")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class User {
+public class Schedule extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     private String title;
     private String content;
-    private String email;
-    private String address;
+    private String author;
+    private String password;
 
-    public User(String name, String email, String address){
-        this.name =name;
-        this.email= email;
-        this.address=address;
+
+    public Schedule(String title, String content, String author, String password){
+        this.title =title;
+        this.content= content;
+        this.author=author;
+        this.password=password;
     }
 
-    public void update(String name, String email, String address){
-        this.name =name;
-        this.email= email;
-        this.address=address;
+    public void update(String title, String content, String author, String password){
+        this.title =title;
+        this.content= content;
+        this.author=author;
+        this.password=password;
     }
 }
