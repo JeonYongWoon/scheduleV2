@@ -7,5 +7,6 @@ import java.util.List;
 
 
 public interface ScheduleRepository extends JpaRepository<Schedule,Long> {
-    List<Schedule> findAllByAuthor(String author);
+    List<Schedule> findAllByOrderByModifiedAt();
+    List<Schedule> findAllByAuthorOrderByModifiedAt(String author);
 }
